@@ -98,6 +98,18 @@ Erreur médiane sur E par matériau, puis moyenne des 7 matériaux, sur des essa
 - Il n'y a ni métal ni élastomère dans ces données. Pour un métal, garder V7.
 - Sur un matériau nouveau, l'écart entre V7 + LightGBM et V7 seul est trop petit pour conclure. Sur le béton ordinaire, V7 est meilleur.
 
+#### Entraînement
+
+- **Entrée :** chaque courbe est résumée par 44 nombres qui décrivent sa forme (déformations à plusieurs niveaux de contrainte, pentes, aire sous la courbe), sans son échelle.
+- **Sortie :** une correction de la raideur de référence. Pour LightGBM, cette référence est le E de V7 ; pour TabPFN, Su divisée par la déformation à la moitié de Su.
+- **LightGBM :** 250 petits arbres de 12 feuilles, pas d'apprentissage de 0,05, erreur absolue.
+- **TabPFN v2 :** réseau déjà entraîné par ses auteurs. Il n'est pas réentraîné ici : il utilise nos courbes comme exemples.
+- **Test :** quatre parts sans série d'essais commune, puis chaque matériau retiré à tour de rôle.
+
+![Erreur pendant l'entraînement](docs/images/apprentissage.png)
+
+L'erreur de LightGBM continue de baisser sur les essais d'entraînement, mais reste proche de 5 % sur les autres : ajouter des arbres n'aide pas. TabPFN progresse jusqu'à une vingtaine de courbes par matériau, puis se stabilise. Un matériau qui a moins de courbes que demandé, comme le béton, voit les siennes répétées.
+
 Le modèle se choisit dans la fenêtre, sous la valeur de E. En ligne de commande :
 
 ```bash

@@ -75,6 +75,32 @@ def erreur_young():
     fig.savefig(ICI / "images" / "erreur-young.png")
 
 
+def apprentissage():
+    """Erreur selon le nombre d'arbres (LightGBM) et d'exemples (TabPFN), découpages de train_young.py."""
+    arbres = [1, 2, 3, 5, 8, 12, 17, 25, 35, 50, 70, 100, 130, 160, 200, 250, 300, 400, 500]
+    vus = [4.77, 4.66, 4.53, 4.33, 4.03, 3.65, 3.25, 2.75, 2.28, 1.81, 1.53, 1.25, 1.09, 0.99, 0.92, 0.85, 0.79,
+           0.71, 0.65]
+    series = [5.22, 5.06, 5.02, 4.88, 4.92, 5.26, 5.09, 5.17, 4.92, 5.01, 5.02, 4.86, 4.88, 4.88, 4.87, 4.78, 4.80,
+              4.80, 4.79]
+    materiaux = [5.28, 5.37, 5.33, 5.30, 5.15, 4.89, 5.14, 5.08, 5.04, 5.11, 4.99, 4.82, 4.57, 4.65, 4.75, 4.77,
+                 4.64, 4.94, 5.04]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True, layout="constrained")
+    a.plot(arbres, vus, color=GRIS, lw=2, label="essais d'entraînement")
+    a.plot(arbres, series, color=BLEU, lw=2, label="nouvelle série")
+    a.plot(arbres, materiaux, color=ORANGE, lw=2, label="matériau jamais vu")
+    a.axvline(250, ymax=0.86, color="#999999", lw=1, ls=":")
+    a.annotate("modèle retenu", (250, 2.6), (6, 0), textcoords="offset points", color=GRIS)
+    a.set(title="V7 + LightGBM", xlabel="Nombre d'arbres", ylabel="Erreur médiane sur E (%)", xlim=(0, 500), ylim=(0, 6.5))
+    a.legend(frameon=False, loc="upper center", ncols=3, fontsize=8.5, columnspacing=1, handlelength=1.1)
+    b.plot([5, 10, 20, 40, 80, 120], [4.36, 3.43, 2.49, 2.59, 2.32, 2.37], "o-", color=BLEU, lw=2, ms=6)
+    b.set(title="TabPFN v2, nouvelle série", xlabel="Courbes fournies par matériau", xlim=(0, 125))
+    for ax in (a, b):
+        ax.grid(axis="y", color="#e4e4e4", lw=0.8)
+        ax.set_axisbelow(True)
+    fig.savefig(ICI / "images" / "apprentissage.png")
+
+
 if __name__ == "__main__":
     courbe_v7()
     erreur_young()
+    apprentissage()
