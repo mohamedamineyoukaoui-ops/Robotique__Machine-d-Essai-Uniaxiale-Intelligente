@@ -1,0 +1,5 @@
+-r requirements.txt
+pandas>=2.2
+lightgbm>=4.6
+# Nécessaire seulement pour le modèle tabpfn (installe PyTorch)
+tabpfn>=10.5

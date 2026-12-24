@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#444"/></marker>
+</defs>
+  <rect width="900" height="380" fill="#fff"/>
+  <g fill="none" stroke="#aaa" stroke-dasharray="5 4"><rect x="15" y="30" width="535" height="335"/><rect x="655" y="30" width="230" height="335"/></g>
+  <g fill="#666"><text x="15" y="21">PC (Python)</text><text x="655" y="21">Machine</text></g>
+  <g fill="#fff" stroke="#444" stroke-width="1.3">
+    <rect x="35" y="55" width="165" height="60"/><rect x="320" y="55" width="210" height="60"/>
+    <rect x="35" y="185" width="215" height="60"/><rect x="35" y="285" width="215" height="60"/><rect x="320" y="285" width="210" height="60"/>
+    <rect x="675" y="55" width="190" height="60"/><rect x="675" y="160" width="190" height="45"/><rect x="675" y="230" width="190" height="45"/><rect x="675" y="300" width="190" height="45"/>
+  </g>
+  <g fill="#191919" font-weight="bold" text-anchor="middle">
+    <text x="117" y="81">main_gui.py</text><text x="425" y="81">machine.py</text><text x="142" y="211">material_analyzer.py</text>
+    <text x="142" y="311">young_model.py</text><text x="425" y="311">Random Forest</text><text x="770" y="81">Arduino Mega</text>
+    <text x="770" y="187" font-weight="normal">Capteur de force, HX711</text><text x="770" y="257" font-weight="normal">Fin de course haut</text><text x="770" y="327" font-weight="normal">Driver, moteur pas à pas</text>
+  </g>
+  <g fill="#555" font-size="12.5" text-anchor="middle">
+    <text x="117" y="101">fenêtre</text><text x="425" y="101">essai, liaison série, fichiers</text><text x="142" y="231">V7 : E, Sy, Su</text>
+    <text x="142" y="331">E par apprentissage</text><text x="425" y="331">famille de métal</text><text x="770" y="101">firmware</text>
+    <text x="260" y="71">actions</text><text x="260" y="111">état</text><text x="602" y="71">commandes</text><text x="602" y="111">mesures</text><text x="602" y="135">USB série</text>
+    <text x="325" y="168">courbe</text><text x="482" y="205">E, Sy, Su</text>
+  </g>
+  <g fill="none" stroke="#444" stroke-width="1.3">
+    <path d="M200 78H318" marker-end="url(#f)"/><path d="M320 95H202" marker-end="url(#f)"/><path d="M530 78H673" marker-end="url(#f)"/><path d="M675 95H532" marker-end="url(#f)"/><path d="M365 115V150H285V215H252" marker-end="url(#f)"/><path d="M285 215V315H252" marker-end="url(#f)"/><path d="M445 115V283" marker-end="url(#f)"/>
+  </g>
+  <g fill="none" stroke="#444" stroke-width="1.3"><path d="M675 182H664V108H673" marker-end="url(#f)"/><path d="M675 252H664V182"/><path d="M865 85H876V322H867" marker-end="url(#f)"/></g>
+</svg>
