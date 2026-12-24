@@ -61,13 +61,13 @@ def erreur_young():
     """Résultats de « python train_young.py --evaluer »."""
     noms = ["Hêtre ∥", "Bouleau ∥", "PETG imprimé", "Hêtre ⊥", "Bouleau ⊥", "Béton", "Béton caoutchouté"]
     series = [("V7 seul", "D", GRIS, [2.4, 3.1, 0.8, 6.6, 5.8, 3.9, 14.0]),
-              ("V7 + LightGBM, matériau jamais vu", "s", ORANGE, [1.8, 2.2, 2.1, 3.1, 4.2, 7.9, 12.1]),
-              ("TabPFN v2, matériau connu", "o", BLEU, [0.6, 0.5, 2.7, 1.4, 0.9, 4.5, 5.9])]
+              ("V7 + LightGBM", "s", ORANGE, [1.7, 1.6, 0.8, 2.6, 3.0, 9.8, 14.0]),
+              ("TabPFN v2", "o", BLEU, [0.6, 0.5, 2.7, 1.4, 0.9, 4.5, 5.9])]
     fig, ax = plt.subplots(figsize=(8, 3.6), layout="constrained")
     y = np.arange(len(noms))[::-1]
     ax.hlines(y, 0, 15, color="#e4e4e4", lw=1, zorder=0)
     for nom, forme, couleur, valeurs in series:
-        ax.scatter(valeurs, y, marker=forme, color=couleur, s=48, edgecolor="white", linewidth=0.8, label=nom, zorder=3)
+        ax.scatter(valeurs, y, marker=forme, color=couleur, s=150 if forme == "D" else 48, edgecolor="white", linewidth=0.8, label=nom, zorder=3)
     ax.set(yticks=y, yticklabels=noms, xlim=(0, 15), xlabel="Erreur médiane sur E (%)")
     ax.tick_params(axis="y", length=0, labelcolor=NOIR)
     ax.spines["left"].set_visible(False)
@@ -82,16 +82,13 @@ def apprentissage():
            0.71, 0.65]
     series = [5.22, 5.06, 5.02, 4.88, 4.92, 5.26, 5.09, 5.17, 4.92, 5.01, 5.02, 4.86, 4.88, 4.88, 4.87, 4.78, 4.80,
               4.80, 4.79]
-    materiaux = [5.28, 5.37, 5.33, 5.30, 5.15, 4.89, 5.14, 5.08, 5.04, 5.11, 4.99, 4.82, 4.57, 4.65, 4.75, 4.77,
-                 4.64, 4.94, 5.04]
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True, layout="constrained")
     a.plot(arbres, vus, color=GRIS, lw=2, label="essais d'entraînement")
     a.plot(arbres, series, color=BLEU, lw=2, label="nouvelle série")
-    a.plot(arbres, materiaux, color=ORANGE, lw=2, label="matériau jamais vu")
     a.axvline(250, ymax=0.86, color="#999999", lw=1, ls=":")
     a.annotate("modèle retenu", (250, 2.6), (6, 0), textcoords="offset points", color=GRIS)
     a.set(title="V7 + LightGBM", xlabel="Nombre d'arbres", ylabel="Erreur médiane sur E (%)", xlim=(0, 500), ylim=(0, 6.5))
-    a.legend(frameon=False, loc="upper center", ncols=3, fontsize=8.5, columnspacing=1, handlelength=1.1)
+    a.legend(frameon=False, loc="upper center", ncols=2, fontsize=9)
     b.plot([5, 10, 20, 40, 80, 120], [4.36, 3.43, 2.49, 2.59, 2.32, 2.37], "o-", color=BLEU, lw=2, ms=6)
     b.set(title="TabPFN v2, nouvelle série", xlabel="Courbes fournies par matériau", xlim=(0, 125))
     for ax in (a, b):

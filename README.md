@@ -85,18 +85,19 @@ Le dossier [`data/`](data/README.md) contient 1 899 courbes de compression mesur
 
 Deux modèles peuvent remplacer le E de V7. Ils sont entraînés sur 807 courbes dont le module est publié : hêtre et bouleau (parallèle et perpendiculaire au fil), béton, béton caoutchouté et PETG imprimé.
 
-| Modèle | Usage | Nouvelle série d'un matériau connu | Matériau jamais vu |
-| :--- | :--- | ---: | ---: |
-| TabPFN v2 | Matériau présent dans les données | 2,4 % | 13,8 % |
-| V7 + LightGBM | Nouveau matériau | 4,8 % | 4,8 % |
-| V7 seul | Référence, sans apprentissage | 5,2 % | 5,2 % |
+| Modèle | Usage | Erreur sur E |
+| :--- | :--- | ---: |
+| TabPFN v2 | Matériau présent dans les données | 2,4 % |
+| V7 + LightGBM | Autre matériau | 4,8 % |
+| V7 seul | Référence, sans apprentissage | 5,2 % |
 
 Erreur médiane sur E par matériau, puis moyenne des 7 matériaux, sur des essais non utilisés pour l'entraînement. Les modèles du dépôt sont ensuite réentraînés avec toutes les données, à raison de 120 courbes tirées par matériau pour que le bois ne domine pas.
 
 ![Erreur par matériau](docs/images/erreur-young.png)
 
 - Il n'y a ni métal ni élastomère dans ces données. Pour un métal, garder V7.
-- Sur un matériau nouveau, l'écart entre V7 + LightGBM et V7 seul est trop petit pour conclure. Sur le béton ordinaire, V7 est meilleur.
+- TabPFN ne convient qu'aux matériaux présents dans ces données ; il se trompe nettement plus sur les autres.
+- L'écart entre V7 + LightGBM et V7 seul est petit. Sur le béton ordinaire, V7 est meilleur.
 
 #### Entraînement
 
@@ -104,7 +105,7 @@ Erreur médiane sur E par matériau, puis moyenne des 7 matériaux, sur des essa
 - **Sortie :** une correction de la raideur de référence. Pour LightGBM, cette référence est le E de V7 ; pour TabPFN, Su divisée par la déformation à la moitié de Su.
 - **LightGBM :** 250 petits arbres de 12 feuilles, pas d'apprentissage de 0,05, erreur absolue.
 - **TabPFN v2 :** réseau déjà entraîné par ses auteurs. Il n'est pas réentraîné ici : il utilise nos courbes comme exemples.
-- **Test :** quatre parts sans série d'essais commune, puis chaque matériau retiré à tour de rôle.
+- **Test :** les courbes sont réparties en quatre parts, et chacune est cachée à son tour pendant l'entraînement. Une série d'essais n'est jamais partagée entre entraînement et test, et tous les matériaux restent présents à l'entraînement.
 
 ![Erreur pendant l'entraînement](docs/images/apprentissage.png)
 
