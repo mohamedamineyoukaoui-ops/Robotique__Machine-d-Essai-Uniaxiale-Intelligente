@@ -109,9 +109,24 @@ Le modèle répond toujours un de ces métaux, même pour un plastique, et une e
 
 ## Machine
 
+<table>
+  <tr>
+    <th width="50%">Transmission</th>
+    <th width="50%">Coffret électrique</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/transmission.png" alt="Moteur, chaînes et trois vis" width="100%"></td>
+    <td align="center"><img src="docs/images/coffret-electrique.jpg" alt="Moteur, mini-ordinateur, HX711, driver, Arduino, alimentation et arrêt d'urgence" width="100%"></td>
+  </tr>
+</table>
+
+- **Mécanique :** un moteur pas à pas entraîne trois vis par des chaînes. Elles tournent ensemble et déplacent le coulisseau, qui comprime l'éprouvette.
+- **Dimensionnement :** les vis, les écrous et les roulements ont été calculés, et le coulisseau vérifié par éléments finis sous SolidWorks. Ce sont les roulements qui limitent l'effort.
+- **Électrique :** l'Arduino commande le driver du moteur et lit le capteur de force à travers un HX711. Un mini-ordinateur fait tourner l'interface.
+
 | | |
 | :--- | :--- |
-| Effort maximal retenu | 7,06 kN, limité par les roulements (objectif initial : 20 kN) |
+| Effort maximal retenu | 7,06 kN, limité par les roulements (objectif initial : 75 kN) |
 | Résolution de déplacement visée | 0,2 mm |
 | Dimensions de la machine | 60 × 60 × 80 cm |
 | Moteur | 1 600 micropas par tour |
