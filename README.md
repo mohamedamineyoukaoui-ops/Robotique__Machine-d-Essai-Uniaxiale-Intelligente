@@ -73,6 +73,14 @@ Sur 600 courbes synthétiques dont E est connu, l'erreur médiane est de 1,7 %, 
 
 V7 marche bien quand la courbe a une vraie partie droite. Il ne convient pas aux roches qui se raidissent, aux sols ou à la mousse EVA.
 
+### Données
+
+Le dossier [`data/`](data/README.md) contient 1 899 courbes de compression mesurées sur 45 matériaux et publiées par d'autres laboratoires : métaux, bois, mousses et treillis, plastiques imprimés, bétons et roches, élastomères.
+
+![Courbes contrainte-déformation par matériau](docs/images/courbes-par-materiau.png)
+
+*Aperçu des courbes rassemblées pendant le projet, 60 au plus par matériau.*
+
 ### Modèles pour E
 
 Deux modèles peuvent remplacer le E de V7. Ils sont entraînés sur 807 courbes dont le module est publié : hêtre et bouleau (parallèle et perpendiculaire au fil), béton, béton caoutchouté et PETG imprimé.
